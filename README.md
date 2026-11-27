@@ -1,24 +1,12 @@
-# University Administration System - Desktop Application
+# University Administration System
 
-This project is a collaborative effort by a dedicated team of developers and was created under the guidance of experienced supervisors.
+A Qt/C++ desktop application for managing students, professors and courses at a university.
 
-## Team Members
-- Zyiad Hossam
-- Mahmoud Mohamed
-- Amgad Atef
-- Habiba Salama
-- Luna Eyad
-- Aya Eyad
+## Overview
 
-## Supervision By
-- Dr. Ahmed Hesham
-- Eng. Mohamed Mostafa
+The application is a comprehensive University Administration System with a range of powerful features designed to streamline administrative tasks and enhance the efficiency of university operations.
 
-## Project Overview
-
-Our desktop application is a comprehensive University Administration System with a range of powerful features designed to streamline administrative tasks and enhance the efficiency of university operations.
-
-### Key Features
+## Key Features
 
 1. **User Access Control**
     - The admin has full control over adding students or professors to courses.
@@ -46,12 +34,67 @@ Our desktop application is a comprehensive University Administration System with
 8. **Shortcuts**
     - Utilize convenient shortcuts for quick data saving and opening.
 
-## How to Use
+## Tech Stack
 
-Include instructions on how to use the application, install dependencies, and any other relevant information for users to get started.
+- C++17
+- Qt (Core, GUI, Widgets), built with qmake (`DeadData.pro`)
+- Qt Designer `.ui` forms and a Qt resource file (`resources.qrc`)
+- SHA-256 password hashing via `QCryptographicHash`
+- Plain-text and CSV files for storage (no database)
+
+## Repository Structure
+
+```
+Source Code/   Qt project: DeadData.pro, C++ sources, .ui forms, image assets
+Umls/          Class, object, sequence and use case diagrams (PNG and PDF)
+```
 
 ## Installation
 
-Provide installation instructions if applicable, including prerequisites and step-by-step setup procedures.
+1. Install Qt (a version providing Qt Widgets, with qmake) and a C++17 compiler.
+2. Clone the repository:
+   ```bash
+   git clone https://github.com/Ziyad-HF/DashBoard-System.git
+   cd "DashBoard-System/Source Code"
+   ```
+3. Build:
+   ```bash
+   qmake DeadData.pro
+   make
+   ```
+   Alternatively, open `DeadData.pro` in Qt Creator and build from there.
 
-We appreciate your interest in our project!
+## Usage
+
+Run the built `DeadData` executable. The application opens on a sign-in window, with a separate sign-up window for new administrators.
+
+The code reads and writes administrator credential files (`<username>.txt` and `code.txt`) at the relative path `../final-project-deaddata/DeadData/admins & codes/` (see `authwindow.cpp` and `signupwindow.cpp`). Create that folder relative to the build directory, and a `code.txt` file inside it, before signing up.
+
+Students, professors and courses can be exported to and imported from CSV files from the main window (menu actions use Qt file dialogs filtered to `*.csv`).
+
+## Documentation
+
+UML diagrams are in the `Umls/` folder: class diagram, object diagram, sequence diagram and use case diagram.
+
+## Team / Credits
+
+This project is a collaborative effort by a dedicated team of developers and was created under the guidance of experienced supervisors.
+
+- Zyiad Hossam
+- Mahmoud Mohamed
+- Amgad Atef
+- Habiba Salama
+- Luna Eyad
+- Aya Eyad
+
+### Supervision By
+- Dr. Ahmed Hesham
+- Eng. Mohamed Mostafa
+
+## License
+
+No license file is included in this repository.
+
+## Contact
+
+Ziyad ElFayoumy - [LinkedIn](https://www.linkedin.com/in/ziyad-el-fayoumy)
